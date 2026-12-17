@@ -1,425 +1,50 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المختلطات - ابن حميد</title>
-  
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; margin: 0; padding: 15px; background: #f0f4f0; color: #222; }
-    .container { width: 100%; max-width: 750px; margin: auto; }
-    h2 { text-align: center; font-size: 24px; line-height: 1.8; margin-bottom: 20px; }
-    button { width: 100%; padding: 14px; margin-top: 10px; font-size: 18px; line-height: 1.8; font-family: Arial, sans-serif; border: 2px solid #1a5c2e; border-radius: 12px; background: white; color: #222; cursor: pointer; transition: 0.2s; }
-    button:hover { background: #e7f0e7; }
-    button.dipilih { background: #1a5c2e !important; color: white !important; }
-    button.dipilih .kecil { color: #d6ffd6; }
-    body.dark button.dipilih { background: #1a5c2e !important; color: white !important; }
-    button:focus-visible { outline: 3px solid #75a982; outline-offset: 2px; }
-    .back { background: #eee; border-color: #999; font-size: 15px; }
-    .kecil { display: block; margin-top: 4px; font-size: 15px; color: #555; }
-    .tarif { background: #fff8d6; border: 1px solid #e0c800; border-radius: 10px; padding: 12px; margin-top: 10px; text-align: center; font-size: 17px; line-height: 1.8; color: #444; }
-    .card { background: white; padding: 16px; margin-top: 15px; border-radius: 12px; border-right: 6px solid #1a5c2e; text-align: center; overflow-wrap: anywhere; }
-    .card.aqim { border-right-color: #c00; }
-    .ringkasan { font-size: 19px; font-weight: bold; line-height: 2; color: #1a5c2e; background: #f0f4f0; padding: 12px; border-radius: 10px; }
-    .jawaban-besar { font-size: 26px; font-weight: bold; line-height: 1.8; margin: 16px 0; }
-    .card.aqim .jawaban-besar { color: #c00; }
-    .card:not(.aqim) .jawaban-besar { color: #1a5c2e; }
-    .label-tengah { display: block; margin-top: 18px; font-size: 18px; font-weight: bold; color: #1a5c2e; }
-    .tombol-intro { width: auto; padding: 7px 16px; font-size: 15px; margin: 0 auto 10px auto; display: block; background: #1a5c2e; color: white; border-color: #1a5c2e; }
-    .tombol-intro:hover { background: #14501f; }
-    .intro { text-align: center; }
-    .intro p { text-align: center; }
-    .tabel-intro { margin: 8px auto; }
-    .intro p { direction: ltr; text-align: center; }
-    .intro .arab-intro { direction: rtl; }
-    .intro .judul-intro { direction: rtl; }
-    .ibarat { background: #f9f9f9; padding: 12px; border-radius: 8px; margin-top: 6px; font-size: 18px; line-height: 2; white-space: pre-line; text-align: center; }
-    @media (max-width: 480px) {
-      body { padding: 10px; }
-      h2 { font-size: 21px; }
-      button { font-size: 16px; padding: 12px; }
-      .ringkasan { font-size: 17px; }
-      .jawaban-besar { font-size: 23px; }
-      .ibarat { font-size: 17px; }
-    }
-    /* ===== MODE GELAP ===== */
-body.dark { background: #121212; color: #eee; }
-body.dark .card { background: #1e1e1e; color: #eee; }
-body.dark button { background: #2a2a2a; color: #eee; border-color: #4a7a5a; }
-body.dark button:active { background: #1a5c2e; color: white; }
-body.dark .tarif { background: #2a2600; color: #eee; border-color: #a08c00; }
-body.dark .ringkasan { background: #1e2a22; color: #8fd6a0; }
-body.dark .ibarat { background: #242424; color: #eee; }
-body.dark .back { background: #333; border-color: #777; color: #eee; }
-body.dark .kecil { color: #aaa; }
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحساب الاصطلاحي - ابن حميد</title><link rel="stylesheet" href="Style.css"></head>
+<body><div class="container">
+<h1>HISAB ISTILAHI</h1><p class="sub">Lengkap dengan Rumus Jalannya</p>
 
-#tombolGelap {
-  width: auto; padding: 6px 14px; font-size: 14px;
-  position: fixed; top: 10px; left: 10px; z-index: 999;
-  border-radius: 20px;
-}
-    button { background: white !important; color: black !important; }
-button:active { background: #145a32 !important; color: white !important; }
-button.dipilih { background: #145a32 !important; color: white !important; }
-button.dipilih .kecil { color: white !important; }
-    body.dark button { background: white !important; color: black !important; }
-body.dark button:active, body.dark button.dipilih { background: #145a32 !important; color: white !important; }
-button:active, button.dipilih { background: #145a32 !important; color: white !important; transform: scale(0.97); }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <button id="tombolGelap" onclick="gantiMode()">🌙 Gelap</button>
-    <h2 id="judul">اِخْتَرْ الشَّكْلَ</h2>
-    <div id="info"></div>
-    <div id="tombol"></div>
-    <div id="hasil"></div>
-  </div>
+<div class="card"><h2>1. Cari Tahun Hijriyah</h2>
+<input type="number" id="inputTahun" placeholder="Contoh: 1448">
+<button onclick="cariTahun()">Cari Tahun</button><div id="hasilTahun"></div></div>
 
-  <script src="data.js"></script>
-  <script>
-    const namaSyakal = [
-      "الشَّكْلُ الأَوَّلُ",
-      "الشَّكْلُ الثَّانِي",
-      "الشَّكْلُ الثَّالِثُ",
-      "الشَّكْلُ الرَّابِعُ"
-    ];
+<div class="card"><h2>2. Kalender Bulanan Hijriyah</h2>
+<input type="number" id="inputTahunKal" placeholder="Tahun Hijriyah, contoh: 1448">
+<select id="inputBulanKal"><option value="1">Muharram</option><option value="2">Safar</option><option value="3">Rabiul Awal</option><option value="4">Rabiul Akhir</option><option value="5">Jumadil Awal</option><option value="6">Jumadil Akhir</option><option value="7">Rajab</option><option value="8">Syakban</option><option value="9">Ramadhan</option><option value="10">Syawal</option><option value="11">Dzulqodah</option><option value="12">Dzulhijjah</option></select>
+<button onclick="tampilKalender()">Tampilkan Kalender</button><div id="kalender"></div></div>
 
-    const infoSyakal = {
-      "الشَّكْلُ الأَوَّلُ": "أَنْ يَكُوْنَ الحَدُّ الأَوْسَطُ مَحْمُوْلًا فِي الصُّغْرَى وَمَوْضُوعًا فِي الكُبْرَى",
-      "الشَّكْلُ الثَّانِي": "أَنْ يَكُوْنَ الحَدُّ الأَوْسَطُ مَحْمُوْلًا فِي الصُّغْرَى وَالكُبْرَى",
-      "الشَّكْلُ الثَّالِثُ": "أَنْ يَكُوْنَ الحَدُّ الأَوْسَطُ مَوْضُوعًا فِي الصُّغْرَى وَالكُبْرَى",
-      "الشَّكْلُ الرَّابِعُ": "أَنْ يَكُوْنَ الحَدُّ الأَوْسَطُ مَوْضُوعًا فِي الصُّغْرَى وَمَحْمُولًا فِي الكُبْرَى"
-    };
+<div class="card"><h2>3. Cari Tahun Masehi</h2>
+<input type="number" id="inputTahunM" placeholder="Contoh: 2026">
+<button onclick="cariTahunMasehi()">Cari Tahun Masehi</button><div id="hasilTahunM"></div></div>
 
-    const daftarDhorob = {
-      "الشَّكْلُ الأَوَّلُ": [
-        "الضَّرْبُ الأَوَّلُ (كُلٌّ - كُلٌّ = فَكُلٌّ)",
-        "الضَّرْبُ الثَّانِي (كُلٌّ - لَا شَيْءَ = فَلَا شَيْءَ)",
-        "الضَّرْبُ الثَّالِثُ (بَعْضٌ - كُلٌّ = فَبَعْضٌ)",
-        "الضَّرْبُ الرَّابِعُ (بَعْضٌ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)"
-      ],
-      "الشَّكْلُ الثَّانِي": [
-        "الضَّرْبُ الأَوَّلُ (كُلٌّ - لَا شَيْءَ = فَلَا شَيْءَ)",
-        "الضَّرْبُ الثَّانِي (لَا شَيْءَ - كُلٌّ = فَلَا شَيْءَ)",
-        "الضَّرْبُ الثَّالِثُ (بَعْضٌ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ الرَّابِعُ (لَيْسَ بَعْضٌ - كُلٌّ = فَلَيْسَ بَعْضٌ)"
-      ],
-      "الشَّكْلُ الثَّالِثُ": [
-        "الضَّرْبُ الأَوَّلُ (كُلٌّ - كُلٌّ = فَبَعْضٌ)",
-        "الضَّرْبُ الثَّانِي (كُلٌّ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ الثَّالِثُ (بَعْضٌ - كُلٌّ = فَبَعْضٌ)",
-        "الضَّرْبُ الرَّابِعُ (بَعْضٌ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ الخَامِسُ (كُلٌّ - بَعْضٌ = فَبَعْضٌ)",
-        "الضَّرْبُ السَّادِسُ (كُلٌّ - لَيْسَ بَعْضٌ = فَلَيْسَ بَعْضٌ)"
-      ],
-      "الشَّكْلُ الرَّابِعُ": [
-        "الضَّرْبُ الأَوَّلُ (كُلٌّ - كُلٌّ = فَبَعْضٌ)",
-        "الضَّرْبُ الثَّانِي (كُلٌّ - بَعْضٌ = فَبَعْضٌ)",
-        "الضَّرْبُ الثَّالِثُ (لَا شَيْءَ - كُلٌّ = فَلَا شَيْءَ)",
-        "الضَّرْبُ الرَّابِعُ (كُلٌّ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ الخَامِسُ (بَعْضٌ - لَا شَيْءَ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ السَّادِسُ (لَيْسَ بَعْضٌ - كُلٌّ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ السَّابِعُ (كُلٌّ - لَيْسَ بَعْضٌ = فَلَيْسَ بَعْضٌ)",
-        "الضَّرْبُ الثَّامِنُ (لَا شَيْءَ - بَعْضٌ = فَلَيْسَ بَعْضٌ)"
-      ]
-    };
+<div class="card"><h2>4. Konversi Hijriyah ke Masehi</h2>
+<input type="number" id="inputTglKonv" placeholder="Tanggal, contoh: 1">
+<select id="inputBulanKonv"><option value="1">Muharram</option><option value="2">Safar</option><option value="3">Rabiul Awal</option><option value="4">Rabiul Akhir</option><option value="5">Jumadil Awal</option><option value="6">Jumadil Akhir</option><option value="7">Rajab</option><option value="8">Syakban</option><option value="9">Ramadhan</option><option value="10">Syawal</option><option value="11">Dzulqodah</option><option value="12">Dzulhijjah</option></select>
+<input type="number" id="inputTahunKonv" placeholder="Tahun Hijriyah, contoh: 1448">
+<button onclick="konversi()">Konversi</button><div id="hasilKonversi"></div></div>
 
-    const syamsiyah_1 = "أَمَّا الشَّكْلُ الأَوَّلُ، فَشَرْطُهُ بِحَسَبِ الجِهَةِ: فِعْلِيَّةُ الصُّغْرَى، وَالنَّتِيْجَةُ فِيْهِ كَالكُبْرَى إِنْ كَانَتْ غَيْرَ المَشْرُوطَتَيْنِ وَالعُرْفِيَّتَيْنِ، وَإِلاَّ فَكَالصُّغْرَى مَحْذُوْفاً عَنْهَا قَيْدُ اللَّاضَرُوْرَةِ وَاللَّادَوَامِ، وَالضَّرُورَةُ المَخْصُوصَةُ بِالصُّغْرَى إِنْ كَانَتْ الكُبْرَى إِحْدَى العَامَّتَيْنِ، وَبِضَمِّ اللَّادَوَامِ إِلَيْهَا إِنْ كَانَتْ إِحْدَى الخَاصَّتَيْنِ.";
-    const syamsiyah_2 = "أَمَّا الشَّكْلُ الثَّانِي، فَشَرْطُهُ بِحَسَبِ الجِهَةِ أَمْرَانِ: أَحَدُهُمَا: صِدْقُ الدَّوَامِ عَلَى الصُّغْرَى أَوْ كَوْنُ الكُبْرَى مِنَ القَضَايَا المُنْعَكِسَةِ السَّوَالِبِ. وَثَانِيْهِمَا : أَنْ لَا تُسْتَعْمَلَ المُمْكِنَةُ إِلَّا مَعَ الضَّرُورِيَّةِ المُطْلَقَةِ، أَوْ مَعَ الكُبْرَيَيْنِ المَشْرُوطَتَيْنِ. وَالنَّتِيْجَةُ دَائِمَةٌ إِنْ صَدَقَ الدَّوَامُ عَلَى إِحْدَى مُقَدِّمَتَيْهِ، وَإِلَّا فَكَالصُّغْرَى مَحْذُوْفاً عَنْهَا قَيْدُ اللَّادَوَامِ وَاللَّاضَرُورَةِ وَالضَّرُورَةِ أَيَّةَ ضَرُوْرَةٍ كَانَتْ.";
-    const syamsiyah_3 = "وَأَمَّا الشَّكْلُ الثَّالِثُ، فَشَرْطُهُ بِحَسَبِ الجِهَةِ : فِعْلِيَّةُ الصُّغْرَى، وَالنَّتِيْجَةُ : كَالكُبْرَى إِنْ كَانَتْ الكُبْرَى غَيْرَ الأَرْبَعِ، وَإِلَّا فَكَعَكْسِ الصُّغْرَى مَحْذُوْفاً عَنْهَا قَيْدُ اللَّادَوَامِ إِنْ كَانَتْ الكُبْرَى إِحْدَى العَامَّتَيْنِ وَمَضْمُوْماً إِلَيْهَا إِنْ كَانَتْ إِحْدَى الخَاصَّتَيْنِ.";
-    const syamsiyah_4_awal = "وَأَمَّا الشَّكْلُ الرَّابِعُ، فَشَرْطُ إِنْتَاجِهِ بِحَسَبِ الجِهَةِ، أُمُوْرٌ خَمْسَةٌ: الأَوَّلُ: كَوْنُ القِيْاسِ فِيْهِ مِنَ الفِعْلِيَّاتِ. الثَّانِي: إِنْعِكَاسُ السَّالِبَةِ المُسْتَعْمَلَةِ فِيْهِ الثَّالِثُ: صِدْقُ الدَّوَامِ عَلَى صُغْرَى الضَّرْبِ الثَّالِثِ، أَوِ العُرْفِيُّ العَامُّ عَلَى كُبْرَاهُ. الرَّابِعُ: كَوْنُ الكُبْرَى فِي السَّادِسِ مِنَ المُنْعَكِسَةِ السَّوَالِبِ. الخَامِسُ: كَوْنُ الصُّغْرَى فِي الثَّامِنِ مِنْ إِحْدَى الخَاصَّتَيْنِ وَالكُبْرَى مِمَّا يَصْدُقُ عَلَيْهَا العُرْفِيُّ العَامُّ.";
+</div><script src="Data.js"></script></body></html>
+cat > Style.css
 
-    function getSyamsiyah(syakal, dhorb) {
-      if (syakal === "الشَّكْلُ الأَوَّلُ") return syamsiyah_1;
-      if (syakal === "الشَّكْلُ الثَّانِي") return syamsiyah_2;
-      if (syakal === "الشَّكْلُ الثَّالِثُ") return syamsiyah_3;
-      if (syakal === "الشَّكْلُ الرَّابِعُ") {
-        if (dhorb.includes("الضَّرْبُ الأَوَّلُ") || dhorb.includes("الضَّرْبُ الثَّانِي")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي الضَّرْبَيْنِ الأَوَّلَيْنِ بِعَكٔسِ الصُّغْرَى إِنْ صَدَقَ الدَّوَامُ عَلَيْهَا، أَوْ كَانَ القِيَاسُ مِنَ السِّتِّ المُنْعَكِسَةِ السَّوَالِبِ، وَإِلاَّ فَمُطْلَقَةٌ عَامَّةٌ.";
-        if (dhorb.includes("الضَّرْبُ الثَّالِثُ")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي الضَّرْبِ الثَّالِثِ : دَائِمَةٌ إِنْ صَدَقَ الدَّوَامُ عَلَى إِحْدَى مُقَدِّمَتَيْهِ، وَإِلَّا فَكَعَكْسِ الصُّغْرَى.";
-        if (dhorb.includes("الضَّرْبُ الرَّابِعُ") || dhorb.includes("الضَّرْبُ الخَامِسُ")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي الضَّرْبِ الرَّابِعِ وَالخَامِسِ : دَائِمَةٌ إِنْ صَدَقَ الدَّوَامُ عَلَى الكُبْرَى، وَإِلَّا فَعَكْسُ الصُّغْرَى مَحْذُوْفاً عَنْهَا قَيْدُ اللَّادَوَامِ.";
-        if (dhorb.includes("الضَّرْبُ السَّادِسُ")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي السَّادِسِ كَمَا فِي الشَّكْلِ الثَّانِي، بَعْدَ عَكْسِ الصُّغْرَى.";
-        if (dhorb.includes("الضَّرْبُ السَّابِعُ")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي السَّابِعِ : كَمَا فِي الشَّكْلِ الثَّالِثِ، بَعْدَ عَكْسِ الكُبْرَى.";
-        if (dhorb.includes("الضَّرْبُ الثَّامِنُ")) return syamsiyah_4_awal + " وَالنَّتِيْجَةُ فِي الثَّامِنِ: كَعَكْسِ النَّتِيْجَةِ بَعْدَ عَكْسِ التَّرْتِيْبِ.";
-      }
-      return "";
-    }
 
-    const mandzumah_1 = `فَبِاعْتِبَارٍ لِلجِهَاتِ يُشْتَرَط # لِأَوَّلٍ فِعْلِيَّةُ الصُّغْرَى فَقَطْ
-يُنْتِجُ كَالكُبْرَى وَلٰكِنْ إِنْ أَتَتْ # وَصْفِيَّةٌ فَمِثْلَ صُغْرَاهُ بَدَتْ
-مَعْ حَذْفِ قَيْدِ لَادَوَامِ الصُّغْرَى # وَضَمِّهِ إِذَا أَتَى فِي الكُبْرَى
-وَحَذْفِ لَا ضَرُورَةٍ مَتَى تَرِدْ # كَذَا ضَرُورَةٌ بِصُغْرَى تَنْفَرِدْ`;
-    const mandzumah_2 = `وَشَرْطُ ثَانٍ أَنْ تَدُوْمَ الصُّغْرَى # أَوْ أَنْ يَصِحَّ عَكْسُ سَلْبِ الكُبْرَى
-وَإِنْ أَتَتْ مُمْكِنَةٌ فِيْهِ فَمَعْ # مَشْرُوطَةٍ كُبْرَى أَوِ الأُوْلَى تَقَعْ
-دَائِمَةً يُنْتِجُ ذَا الشَكْلُ مَتَى # دَوَامُ إِحْدَى جُمْلَتَيْهِ ثَبَتَا
-وَعِنْدَ فَقْدِهِ كَصُغْرَاهُ أَتَتْ # قَيْدَىْ وُجُوْدٍ وَضَرُورَةٍ عَدَتْ`;
-    const mandzumah_3 = `وَالشَّرْطُ لِلثَّالِثِ كَوْنُ الصُّغْرَى # فِعْلِيَّةً وَمُنْتِجٌ كَالكُبْــــرَى
-مَا لَمْ تَكُنْ وَصْفِيَّةً فَإِنْ أَتَتْ # وَصْفِيَّةٌ كَعَكْسِ صُغْرَاهُ بَدَتْ
-مَعْ حَذْفِ قَيْدِ لَا دَوَامٍ لَمْ يَرِدْ # فِي آخِرِ الكُبْرَى وَإِنْ أَتَى فَزِدْ`;
-    const mandzumah_4_awal = `وَشَرْطُ شَكْلٍ رَابِعٍ اَنْ يَجْمَعَا # فِعْلِيَّةُ الصُّغْرَى وَكُبْرَاهُ مَعَا
-وَصِحَّةُ انْعِكَاسِ ذَاتِ سَلْبِهِ # وَدَوْمُ صُغْرَى ثَالِثٍ مِنْ ضَرْبِهِ
-اَوِ انْعِکَاسُ سَلْبِ كُبْرَاهُ وَذَا # شَرْطٌ لِكُبْرَى سَادِسٍ قَدْ اُخِذَا
-وَزِدْ لِثَامِنٍ خُصُوْصَ الصُّغْرَى # وَصِحَّةَ انْعِكَاسِ سَلْبِ الكُبْرَى`;
-
-    function getMandzumah(syakal, dhorb) {
-      if (syakal === "الشَّكْلُ الأَوَّلُ") return mandzumah_1;
-      if (syakal === "الشَّكْلُ الثَّانِي") return mandzumah_2;
-      if (syakal === "الشَّكْلُ الثَّالِثُ") return mandzumah_3;
-      if (syakal === "الشَّكْلُ الرَّابِعُ") {
-        if (dhorb.includes("الضَّرْبُ الأَوَّلُ") || dhorb.includes("الضَّرْبُ الثَّانِي")) return mandzumah_4_awal + `\nفَأَوَّلٌ مِنْ ضَرْبِهِ وَالثَّانِي # كَعَكْسِ صُغْرَاهُنَّ يُنْتِجَانِ\nإِنْ دَامَتْ أَوْ تَرَكَّبَ القِيَاسُ # مِنَ الَّتِي لِسَلْبِهَا انْعِكَاسُ\nفِي غَيْرِ ذَا مُطْلَقَةً قَدِ انْتَجَا # وَغَيْرُ تَيْنِ مِنْهُمَا لَنْ يُنْتِجَا`;
-        if (dhorb.includes("الضَّرْبُ الثَّالِثُ")) return mandzumah_4_awal + `\n\nوَثَالِثٌ كَعَكْسِ صُغْرَاهُ نَتَجْ # أَوْ ذَاتُ دَوْمٍ اِنْ دَوَامٌ انْدَرَجْ`;
-        if (dhorb.includes("الضَّرْبُ الرَّابِعُ") || dhorb.includes("الضَّرْبُ الخَامِسُ")) return mandzumah_4_awal + `\nلِرَابِعٍ دَائِمَةٌ اِنْ كُبْرَى # دَامَتْ وَإِلاَّ فَكَعَكْسِ الصُّغْرَى\nمَعْ حَذْفِ قَيْدِ لَادَوَامٍ اِنْ اَتَى # وَ خَامِسٌ كَرَابِعٍ قَدْ ثَبَتَا`;
-        if (dhorb.includes("الضَّرْبُ السَّادِسُ") || dhorb.includes("الضَّرْبُ السَّابِعُ") || dhorb.includes("الضَّرْبُ الثَّامِنُ")) return mandzumah_4_awal + `\nوَيُنْتِجُ البَاقِي نَظِيْرَ مَا يَرِدْ # لَهُ مِنَ الاَشْكَالِ فَاحْفَظْ مَا وَرَدْ`;
-      }
-      return "";
-    }
-
-    let pilihSyakal = "";
-    let pilihDhorb = "";
-    let pilihShughro = "";
-    let pilihNomorDhorob = 0;
-
-    const judul = document.getElementById("judul");
-    const areaInfo = document.getElementById("info");
-    const areaTombol = document.getElementById("tombol");
-    const areaHasil = document.getElementById("hasil");
-
-function tampilSyakal() {
-  judul.innerText = "اِخْتَرْ الشَّكْلَ";
-  areaInfo.innerHTML = `
-    <button class="tombol-intro" id="btnIntro" onclick="toggleIntro()">👁️ Sembunyikan Mukadimah</button>
-    <div class="intro" id="boxIntro">
-      <div class="judul-intro"><h3>فَصْلٌ فِي المُخْتَلِطَاتِ</h3></div>
-      <div class="arab-intro">وَهِيَ الأَقْيِسَةُ الحَاصِلَةُ مِنْ خَلْطِ المُوَجَّهَاتِ بَعْضِهَا مَعَ بَعْضٍ</div>
-      <p><b>Pengertian Mukhtalithot</b><br>
-      Mukhtalithot adalah susunan-susunan qiyas mantiqy yang dihasilkan dari pencampuran qadhiyah muwajjahah satu dengan yang lainnya, dalam artian muqaddimah shughra dan muqaddimah kubra-nya sama-sama berupa qadhiyah muwajjahah.</p>
-      <p><b>Jumlah Qadhiyah Muwajjahah</b><br>
-      Qadhiyah muwajjahah yang dibahas dalam ilmu mantiq, khususnya dalam kitab <i>Ar-Risalah Asy-Syamsiyyah</i> karya Syaikh Najmuddin Al-Qazwini, seluruhnya berjumlah <b>13 qadhiyah</b>.</p>
-      <p><b>Jumlah Dharb Asal</b><br>
-      Maka dharb asal qiyas mukhtalithot seluruhnya ada <b>169 dharb</b> (13 shughra × 13 kubra).</p>
-      <p><b>Perincian Per Syakal</b><br>
-      Dharb-dharb yang muntij ditinjau dari segi kammiyyah dan kaifiyyah-nya, dalam masing-masing syakal berbeda-beda:</p>
-      <table class="tabel-intro">
-        <tr><th>Syakal</th><th>Dharb Muntij</th><th>Jumlah Mukhtalithot</th></tr>
-        <tr><td>Syakal Awwal</td><td>4 dharb</td><td>169 × 4 = <b>676</b></td></tr>
-        <tr><td>Syakal Tsani</td><td>4 dharb</td><td>169 × 4 = <b>676</b></td></tr>
-        <tr><td>Syakal Tsalits</td><td>6 dharb</td><td>169 × 6 = <b>1.014</b></td></tr>
-        <tr><td>Syakal Rabi'</td><td>8 dharb</td><td>169 × 8 = <b>1.352</b></td></tr>
-      </table>
-      <p class="total-intro">Alhasil, jumlah keseluruhan qiyas mukhtalithot dalam semua syakal adalah <b>3.718 dharb</b>.</p>
-      <p><b>Cara Menggunakan Aplikasi Ini</b><br>
-      1.Pilih syakal &nbsp; 2.Pilih dharb &nbsp; 3.Pilih muwajjahah shughra &nbsp; 4.Pilih muwajjahah kubra<br>
-      Maka akan muncul natijahnya beserta contoh, ibarat Syamsiyyah, dan Mandzumah Syamsiyyah-nya.</p>
-    </div>`;
-  areaHasil.innerHTML = "";
-  areaTombol.innerHTML = "";
-  pilihSyakal = "";
-  pilihDhorb = "";
-  pilihShughro = "";
-  pilihNomorDhorob = 0;
-  namaSyakal.forEach((syakal, index) => {
-    areaTombol.innerHTML += `<button onclick="tampilDhorb(${index})">${syakal}<span class="kecil">${infoSyakal[syakal]}</span></button>`;
-  });
-  // Kalau sebelumnya disembunyikan, tetep sembunyi pas balik ke menu awal
-  if (localStorage.getItem("sembunyiIntro") === "1") {
-    document.getElementById("boxIntro").style.display = "none";
-    document.getElementById("btnIntro").innerText = "👁️ Tampilkan Mukadimah";
-  }
-}
-
-function toggleIntro() {
-  const box = document.getElementById("boxIntro");
-  const btn = document.getElementById("btnIntro");
-  if (box.style.display === "none") {
-    box.style.display = "block";
-    btn.innerText = "👁️ Sembunyikan Mukadimah";
-    localStorage.setItem("sembunyiIntro", "0");
-  } else {
-    box.style.display = "none";
-    btn.innerText = "👁️ Tampilkan Mukadimah";
-    localStorage.setItem("sembunyiIntro", "1");
-  }
-        }
-
-    function tampilDhorb(idx) {
-      pilihSyakal = namaSyakal[idx];
-      judul.innerText = pilihSyakal;
-      areaHasil.innerHTML = "";
-      areaInfo.innerHTML = `<div class="tarif">${infoSyakal[pilihSyakal]}</div>`;
-      areaTombol.innerHTML = `<button class="back" onclick="tampilSyakal()">← العودة إلى الأشكال</button>`;
-      daftarDhorob[pilihSyakal].forEach((dhorb, index) => {
-        areaTombol.innerHTML += `<button onclick="tampilShughro(${index})">${dhorb}</button>`;
-      });
-    }
-
-    function tampilShughro(idx) {
-      pilihDhorb = daftarDhorob[pilihSyakal][idx];
-      pilihNomorDhorob = idx + 1;
-      judul.innerText = pilihSyakal + " - " + pilihDhorb;
-      areaHasil.innerHTML = "";
-      areaInfo.innerHTML = `<div class="tarif">اِخْتَرْ مُوَجَّهَاتِ الصُّغْرَى</div>`;
-      areaTombol.innerHTML = `<button class="back" onclick="tampilDhorb(${namaSyakal.indexOf(pilihSyakal)})">← العودة إلى الضروب</button>`;
-      daftar.forEach((modalitas, index) => {
-        areaTombol.innerHTML += `<button onclick="tampilKubro(${index})">${modalitas}</button>`;
-      });
-    }
-
-    function tampilKubro(idx) {
-      pilihShughro = daftar[idx];
-      judul.innerText = "الصُّغْرَى: " + pilihShughro;
-      areaHasil.innerHTML = "";
-      areaInfo.innerHTML = `<div class="tarif">اِخْتَرْ مُوَجَّهَاتِ الكُبْرَى</div>`;
-      areaTombol.innerHTML = `<button class="back" onclick="tampilShughro(${pilihNomorDhorob - 1})">← العودة إلى الصغرى</button>`;
-      daftar.forEach((modalitas, index) => {
-        areaTombol.innerHTML += `<button onclick="tampilJawaban(${index})">${modalitas}</button>`;
-      });
-    }
-
-    function hitungNatijah(shughro, kubro) {
-      if (pilihSyakal === "الشَّكْلُ الأَوَّلُ") return getNatijah_SyakalAwal(shughro, kubro);
-      if (pilihSyakal === "الشَّكْلُ الثَّانِي") return getNatijah_SyakalTsani(shughro, kubro);
-      if (pilihSyakal === "الشَّكْلُ الثَّالِثُ") return getNatijah_SyakalTsalis(shughro, kubro);
-      if (pilihSyakal === "الشَّكْلُ الرَّابِعُ") return getNatijah_SyakalRabi(shughro, kubro, pilihNomorDhorob);
-      return "لم يتم تعريف حساب النتيجة لهذا الشَّكْلِ بعد";
-    }
-
-    function getBentukNatijah(syakal, nomor) {
-      const bentuk = {
-        "الشَّكْلُ الأَوَّلُ": { 1: "كُلُّ", 2: "لاَ شَيْءَ مِنْ", 3: "بَعْضُ", 4: "لَيْسَ بَعْضُ" },
-        "الشَّكْلُ الثَّانِي": { 1: "لاَ شَيْءَ مِنْ", 2: "لاَ شَيْءَ مِنْ", 3: "لَيْسَ بَعْضُ", 4: "لَيْسَ بَعْضُ" },
-        "الشَّكْلُ الثَّالِثُ": { 1: "بَعْضُ", 2: "لَيْسَ بَعْضُ", 3: "بَعْضُ", 4: "لَيْسَ بَعْضُ", 5: "بَعْضُ", 6: "لَيْسَ بَعْضُ" },
-        "الشَّكْلُ الرَّابِعُ": { 1: "بَعْضُ", 2: "بَعْضُ", 3: "لاَ شَيْءَ مِنْ", 4: "لَيْسَ بَعْضُ", 5: "لَيْسَ بَعْضُ", 6: "لَيْسَ بَعْضُ", 7: "لَيْسَ بَعْضُ", 8: "لَيْسَ بَعْضُ" }
-      };
-      return bentuk[syakal]?.[nomor] || null;
-    }
-
-    function getSusunanTerm(syakal) {
-      if (syakal === "الشَّكْلُ الأَوَّلُ") {
-        return { shughro: "ج ب", kubro: "ب أ", natijah: "ج أ" };
-      }
-      if (syakal === "الشَّكْلُ الثَّانِي") {
-        return { shughro: "ج ب", kubro: "أ ب", natijah: "ج أ" };
-      }
-      if (syakal === "الشَّكْلُ الثَّالِثُ") {
-        return { shughro: "ب ج", kubro: "ب أ", natijah: "ج أ" };
-      }
-      if (syakal === "الشَّكْلُ الرَّابِعُ") {
-        return { shughro: "ب ج", kubro: "أ ب", natijah: "ج أ" };
-      }
-      return null;
-    }
-
-    /* ===== INI YANG TADI RUSAK, UDAH GUE BENERIN ===== */
-function getContohNatijah(syakal, nomor, shughro, kubro, hasilNatijah) {
-  const term = getSusunanTerm(syakal);
-  const bentukPremis = getBentukPremis(syakal, nomor);
-  const bentuk = getBentukNatijah(syakal, nomor);
-  if (!term || !bentukPremis || !bentuk) return "تَعَذَّرَ تَكْوِيْنُ المِثَالِ";
-  const formulaShughro = bentukPremis[0] + " " + term.shughro;
-  const formulaKubro = bentukPremis[1] + " " + term.kubro;
-  const formulaNatijah = bentuk + " " + term.natijah;
-
-  // INI KUNCINYA - HARUS 3 FUNGSI BEDA, JANGAN SATU
-  const shughroFinal = getMuwajjahahShughro(shughro, formulaShughro, syakal);
-  const kubroFinal = getMuwajjahahKubro(kubro, formulaKubro, syakal);
-  const natijahFinal = getMuwajjahahNatijah(hasilNatijah, formulaNatijah, syakal);
-
-  return `صُغْرَى : ${shughroFinal}\n\nكُبْرَى : وَ${kubroFinal}\n\nنَتِيْجَةٌ : فَ${natijahFinal}`.trim();
-}
-    function getBentukPremis(syakal, nomor) {
-      const bentuk = {
-        "الشَّكْلُ الأَوَّلُ": {
-          1: ["كُلُّ", "كُلُّ"],
-          2: ["كُلُّ", "لاَ شَيْءَ مِنْ"],
-          3: ["بَعْضُ", "كُلُّ"],
-          4: ["بَعْضُ", "لاَ شَيْءَ مِنْ"]
-        },
-        "الشَّكْلُ الثَّانِي": {
-          1: ["كُلُّ", "لاَ شَيْءَ مِنْ"],
-          2: ["لاَ شَيْءَ مِنْ", "كُلُّ"],
-          3: ["بَعْضُ", "لاَ شَيْءَ مِنْ"],
-          4: ["لَيْسَ بَعْضُ", "كُلُّ"]
-        },
-        "الشَّكْلُ الثَّالِثُ": {
-          1: ["كُلُّ", "كُلُّ"],
-          2: ["كُلُّ", "لاَ شَيْءَ مِنْ"],
-          3: ["بَعْضُ", "كُلُّ"],
-          4: ["بعض", "لاَ شَيْءَ مِنْ"],
-          5: ["كُلُّ", "بَعْضُ"],
-          6: ["كُلُّ", "لَيْسَ بَعْضُ"]
-        },
-        "الشَّكْلُ الرَّابِعُ": {
-          1: ["كُلُّ", "كُلُّ"],
-          2: ["كُلُّ", "بَعْضُ"],
-          3: ["لاَ شَيْءَ مِنْ", "كُلُّ"],
-          4: ["كُلُّ", "لاَ شَيْءَ مِنْ"],
-          5: ["بَعْضُ", "لاَ شَيْءَ مِنْ"],
-          6: ["لَيْسَ بَعْضُ", "كُلُّ"],
-          7: ["كُلُّ", "لَيْسَ بَعْضُ"],
-          8: ["لاَ شَيْءَ مِنْ", "بَعْضُ"]
-        }
-      };
-      return bentuk[syakal]?.[nomor] || null;
-    }
-
-    function tampilJawaban(idx) {
-      const kubro = daftar[idx];
-      const h = hitungNatijah(pilihShughro, kubro);
-      let hasilText = "";
-      let kelas = "";
-      if (typeof h !== "string") {
-        hasilText = "خطأ في دالة النتيجة";
-        kelas = "aqim";
-      } else if (h.includes("عَقِيْمٌ")) {
-        hasilText = h + " ❌";
-        kelas = "aqim";
-      } else {
-        hasilText = "مُنْتِجٌ (" + h + ") ✅";
-      }
-      const contoh = getContohNatijah(pilihSyakal, pilihNomorDhorob, pilihShughro, kubro, h);
-      judul.innerText = "النتيجة";
-      areaInfo.innerHTML = "";
-      const idxShughro = daftar.indexOf(pilihShughro);
-      areaTombol.innerHTML = `<button class="back" onclick="tampilKubro(${idxShughro})">← العودة إلى الكبرى</button>`;
-      areaHasil.innerHTML = `
-        <div class="card ${kelas}">
-          <div class="ringkasan">${pilihSyakal} - ${pilihDhorb}<br>صغرى: ${pilihShughro}<br>كبرى: ${kubro}</div>
-          <div class="jawaban-besar">${hasilText}</div>
-          <span class="label-tengah">المثال:</span>
-          <div class="ibarat">${contoh}</div>
-          <span class="label-tengah">عبارة الرسالة الشمسية:</span>
-          <div class="ibarat">${getSyamsiyah(pilihSyakal, pilihDhorb)}</div>
-          <span class="label-tengah">عِبَارَةُ المَنْظُوْمَةِ الشَّمْسِيَّةِ:</span>
-          <div class="ibarat">${getMandzumah(pilihSyakal, pilihDhorb)}</div>
-        </div>`;
-    }
-    document.addEventListener("click", function(e){
-  const btn = e.target.closest("button");
-  if(!btn) return;
-  document.querySelectorAll("#areaTombol button").forEach(b=>b.classList.remove("dipilih"));
-  btn.classList.add("dipilih");
-  const oc = btn.getAttribute("onclick");
-  if(oc && oc.includes("tampil")){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    setTimeout(()=>{ eval(oc); }, 180);
-    return false;
-  }
-}, true);
-function gantiMode(){
-  let gelap = document.body.classList.toggle("dark");
-  document.getElementById("tombolGelap").innerText = gelap ? "☀️ Terang" : "🌙 Gelap";
-  localStorage.setItem("modeGelap", gelap ? "1" : "0");
-}
-
-// Biar kalau dibuka lagi, inget mode terakhir
-if(localStorage.getItem("modeGelap") === "1"){
-  document.body.classList.add("dark");
-  document.getElementById("tombolGelap").innerText = "☀️ Terang";
-    }
-    tampilSyakal();
-  </script>
-</body>
-</html>
-
+*{box-sizing:border-box} body{margin:0;background:#f2f2f2;font-family:sans-serif;color:#222}
+.container{max-width:680px;margin:auto;padding:12px}
+h1{text-align:center;color:#0b3d2e;margin:10px 0 0} .sub{text-align:center;font-size:13px;color:#555}
+.card{background:#fff;border-radius:14px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{font-size:16px;color:#0b3d2e;margin:0 0 10px}
+input,select{width:100%;padding:11px;border:1.5px solid #ccc;border-radius:10px;margin-top:8px;font-size:15px}
+button{width:100%;padding:12px;margin-top:10px;background:#0b3d2e;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+.kotak{border:1.5px solid #0b3d2e;border-radius:12px;padding:12px;margin-top:12px}
+.kotak h3{margin:0 0 8px;color:#0b3d2e;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border:1px solid #ccc;padding:7px;text-align:center} th{background:#0b3d2e;color:#fff}
+.hasil-besar{text-align:center;font-size:18px;font-weight:bold;color:#0b3d2e;margin-top:8px}
+.penjelasan{background:#eef6ee;border:1.5px dashed #0b3d2e;border-radius:14px;margin-top:12px;overflow:hidden}
+.penjelasan summary{cursor:pointer;padding:12px;font-weight:bold;color:#0b3d2e;font-size:14px;list-style:none}
+.penjelasan summary::-webkit-details-marker{display:none}
+.penjelasan .isi{padding:0 12px 12px}
+.langkah{background:#fff;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7}
+.langkah b{color:#0b3d2e}
+.rumus-gambar{background:#fff6d6;border-radius:10px;text-align:center;padding:12px;font-size:19px;font-weight:bold;color:#0b3d2e;margin:8px 0}
+cat > Data.js

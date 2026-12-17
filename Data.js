@@ -1,227 +1,112 @@
-let daftar = ["الضَّرُوْرِيَّةُ المُطْلَقَةُ","الدَّائِمَةُ المُطْلَقَةُ","المَشْرُوْطَةُ العَامَّةُ","العُرْفِيَّةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ الخَاصِّةُ","المُطْلَقَةُ العَامَّةُ","الوُجُوْدِيَّةُ اللَّادَائِمَة","الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة","الوَقْتِيَّةُ","المُنْتَشِرَةُ","المُمْكِنَةُ العَامَّةُ","المُمْكِنَةُ الخَاصِّةُ"];
+const BULAN_HIJRI=["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Syakban","Ramadhan","Syawal","Dzulqodah","Dzulhijjah"];
+const BULAN_MASEHI=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const NAMA_HARI=["Sabtu","Ahad","Senin","Selasa","Rabu","Kamis","Jumat"];
+const NAMA_PASARAN=["Kliwon","Legi","Pahing","Pon","Wage","Kliwon"];
+const DAFTAR_KABISAH=[2,5,7,10,13,16,18,21,24,26,29];
 
-function getNatijah_SyakalAwal(shughro, kubro){
-  if(shughro === "المُمْكِنَةُ العَامَّةُ" || shughro === "المُمْكِنَةُ الخَاصِّةُ") return "عَقِيْمٌ بِالشَّرْطِ الأَوَّلِ";
-  let spesial = ["المَشْرُوْطَةُ العَامَّةُ","العُرْفِيَّةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ الخَاصِّةُ"];
-  if(!spesial.includes(kubro)) return kubro;
-  if(kubro === "المَشْرُوْطَةُ العَامَّةُ"){
-    if(shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الضَّرُوْرِيَّةُ المُطْلَقَةُ";
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    if(shughro === "المَشْرُوْطَةُ العَامَّةُ") return "المَشْرُوْطَةُ العَامَّةُ";
-    if(shughro === "العُرْفِيَّةُ العَامَّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "المُطْلَقَةُ العَامَّةُ") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "المَشْرُوْطَةُ الخَاصِّةُ") return "المَشْرُوْطَةُ العَامَّةُ";
-    if(shughro === "العُرْفِيَّةُ الخَاصِّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوَقْتِيَّةُ") return "الوَقْتِيَّةُ المُطْلَقَةُ";
-    if(shughro === "المُنْتَشِرَةُ") return "المُنْتَشِرَةُ المُطْلَقَةُ";
-  }
-  if(kubro === "العُرْفِيَّةُ العَامَّةُ"){
-    if(shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    if(shughro === "المَشْرُوْطَةُ العَامَّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "العُرْفِيَّةُ العَامَّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "المَشْرُوْطَةُ الخَاصِّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "العُرْفِيَّةُ الخَاصِّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-    if(shughro === "المُطْلَقَةُ العَامَّةُ") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوَقْتِيَّةُ") return "المُطْلَقَةُ الوَقْتِيَّةُ";
-    if(shughro === "المُنْتَشِرَةُ") return "المُطْلَقَةُ المُنْتَشِرَةُ";
-  }
-  if(kubro === "المَشْرُوْطَةُ الخَاصِّةُ"){
-    if(shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الضَّرُوْرِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ اللَّادَائِمَة";
-    if(shughro === "المَشْرُوْطَةُ العَامَّةُ") return "المَشْرُوْطَةُ الخَاصِّةُ";
-    if(shughro === "العُرْفِيَّةُ العَامَّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "المَشْرُوْطَةُ الخَاصِّةُ") return "المَشْرُوْطَةُ الخَاصِّةُ";
-    if(shughro === "العُرْفِيَّةُ الخَاصِّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "المُطْلَقَةُ العَامَّةُ") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "الوجودية اللَّادَائِمَة";
-    if(shughro === "الوَقْتِيَّةُ") return "الوَقْتِيَّةُ";
-    if(shughro === "المُنْتَشِرَةُ") return "المُنْتَشِرَةُ";
-  }
-  if(kubro === "العُرْفِيَّةُ الخَاصِّةُ"){
-    if(shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ اللَّادَائِمَة";
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ اللَّادَائِمَة";
-    if(shughro === "المَشْرُوْطَةُ العَامَّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "العُرْفِيَّةُ العَامَّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "المَشْرُوْطَةُ الخَاصِّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "العُرْفِيَّةُ الخَاصِّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(shughro === "المُطْلَقَةُ العَامَّةُ") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(shughro === "الوَقْتِيَّةُ") return "المُطْلَقَةُ الوَقْتِيَّةُ اللَّادَائِمَة";
-    if(shughro === "المُنْتَشِرَةُ") return "المُطْلَقَةُ المُنْتَشِرَةُ اللادائمة";
-  }
-  return kubro;
+function isKabH(y){return DAFTAR_KABISAH.includes(y%30);}
+function umurBulanH(y,m){ if(m==12) return isKabH(y)?30:29; return m%2==1?30:29; }
+function isKabM(y){ return (y%400==0) || (y%4==0 && y%100!=0); }
+function umurBulanM(y,m){ if(m==2) return isKabM(y)?29:28; return [1,3,5,7,8,10,12].includes(m)?31:30; }
+function bungkus(judul,isi){ return `<details class="penjelasan"><summary>📖 ${judul} — Klik untuk buka</summary><div class="isi">${isi}</div></details>`; }
+function patokanBox(){ return `<div class="langkah" style="background:#fff6d6"><b>📌 PATOKAN:</b><br><b>Hijriyah:</b> Kabisah = <b>355 hari</b>, Dzulhijjah <b>30 hari</b> | Basitoh = <b>354 hari</b>, Dzulhijjah <b>29 hari</b><br><b>Masehi:</b> Kabisah = <b>366 hari</b>, Februari <b>29 hari</b> | Basitoh = <b>365 hari</b>, Februari <b>28 hari</b></div>`; }
+
+// HITUNG HIJRIYAH
+function hitungHijri(y){
+  let tam=y-1, q=Math.floor(tam/30), r=tam%30;
+  let jmlK=DAFTAR_KABISAH.filter(k=>k<=r).length, jmlB=r-jmlK;
+  let jHari=q*5+jmlK*5+jmlB*4, sisaHari=jHari%7;
+  let jPas=q*1+jmlB*4, sisaPas=jPas%5;
+  return {tam,q,r,jmlK,jmlB,jHari,sisaHari,hari:NAMA_HARI[sisaHari],jPas,sisaPas,pasaran:NAMA_PASARAN[sisaPas]};
+}
+// HITUNG MASEHI
+function hitungMasehi(y){
+  let tam=y-1, a=Math.floor(tam/400), r400=tam%400, b=Math.floor(r400/100), r100=r400%100, c=Math.floor(r100/4), r4=r100%4;
+  let jHari=a*7+b*5+c*5+r4+2, sisaHari=jHari%7;
+  let jPas=a*2+b*4+c*1+r4*5+2, sisaPas=jPas%5;
+  return {tam,a,r400,b,r100,c,r4,jHari,sisaHari,hari:NAMA_HARI[sisaHari],jPas,sisaPas,pasaran:NAMA_PASARAN[sisaPas]};
+}
+// KONVERSI DENGAN ASAL AROBI - TANPA JD
+function hitungKonversi(y,m,d){
+  let tam=y-1, q=Math.floor(tam/30), r=tam%30;
+  let jmlK=DAFTAR_KABISAH.filter(k=>k<=r).length, jmlB=r-jmlK;
+  let kali30=q*10631, kaliK=jmlK*355, kaliB=jmlB*354;
+  let hariDalamTahun=0; for(let i=1;i<m;i++) hariDalamTahun+=umurBulanH(y,i); hariDalamTahun+=d;
+  let asal=kali30+kaliK+kaliB+hariDalamTahun;
+  let total=asal+227014, bagi=total/365.2425;
+  let tahunM=Math.floor(bagi)+1;
+  let sisaTotal=total-(tahunM-1)*365.2425;
+  let bulat=Math.floor(sisaTotal), pecahan=sisaTotal-bulat;
+  let tambah = (isKabM(tahunM) && bulat>59);
+  let hariKe = bulat + (tambah?1:0);
+  if(hariKe<=0){ tahunM--; hariKe += isKabM(tahunM)?366:365; }
+  // Hari ke-... dari 1 Januari diubah jadi tanggal
+  let sisaHari=hariKe, blnM=1;
+  while(true){ let um=umurBulanM(tahunM,blnM); if(sisaHari<=um) break; sisaHari-=um; blnM++; }
+  return {tam,q,r,jmlK,jmlB,kali30,kaliK,kaliB,hariDalamTahun,asal,total,bagi,tahunM,sisaTotal,bulat,pecahan,tambah,hariKe,tglM:sisaHari,blnM,hasil:`${sisaHari} ${BULAN_MASEHI[blnM-1]} ${tahunM} M`};
 }
 
-function getNatijah_SyakalTsani(shughro, kubro){
-  let mumkinah = ["المُمْكِنَةُ العَامَّةُ","المُمْكِنَةُ الخَاصِّةُ"];
-  let enam = ["الضَّرُوْرِيَّةُ المُطْلَقَةُ","الدَّائِمَةُ المُطْلَقَةُ","المَشْرُوْطَةُ العَامَّةُ","العُرْفِيَّةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ الخَاصِّةُ"];
-  let shughroKuat = (shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ" || shughro === "الدَّائِمَةُ المُطْلَقَةُ");
-  if(!shughroKuat && !enam.includes(kubro)) return "عَقِيْمٌ بِالشَّرْطِ الأَوَّلِ";
-  if(shughro === "الدَّائِمَةُ المُطْلَقَةُ" && mumkinah.includes(kubro)) return "عَقِيْمٌ بِالشَّرْطِ الثَّانِي";
-  if(mumkinah.includes(shughro) && ["الدَّائِمَةُ المُطْلَقَةُ","العُرْفِيَّةُ العَامَّةُ","العُرْفِيَّةُ الخَاصِّةُ"].includes(kubro)) return "عَقِيْمٌ بِالشَّرْطِ الثَّانِي";
-  if(shughroKuat) return "الدَّائِمَةُ المُطْلَقَةُ";
-  if(kubro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ" || kubro === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-  if(["المَشْرُوْطَةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ العَامَّةُ","العُرْفِيَّةُ الخَاصِّةُ"].includes(kubro)){
-    if(shughro === "المُمْكِنَةُ العَامَّةُ") return "المُمْكِنَةُ العَامَّةُ";
-    if(shughro === "المُمْكِنَةُ الخَاصِّةُ") return "المُمْكِنَةُ الخَاصِّةُ";
-    if(["المَشْرُوْطَةُ العَامَّةُ","العُرْفِيَّةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ الخَاصِّةُ"].includes(shughro)) return "العُرْفِيَّةُ العَامَّةُ";
-    if(["المُطْلَقَةُ العَامَّةُ","الوُجُوْدِيَّةُ اللَّادَائِمَة","الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة"].includes(shughro)) return "المُطْلَقَةُ العَامَّةُ";
-    if(shughro === "الوَقْتِيَّةُ") return "المُطْلَقَةُ الوَقْتِيَّةُ";
-    if(shughro === "المُنْتَشِرَةُ") return "المُطْلَقَةُ المُنْتَشِرَةُ";
-  }
-  return "الدَّائِمَةُ المُطْلَقَةُ";
+// 1. CARI TAHUN HIJRIYAH
+function cariTahun(){
+  let y=parseInt(document.getElementById('inputTahun').value); if(!y){alert("Isi tahun dulu");return;}
+  let kab=isKabH(y), h=hitungHijri(y);
+  let html=`<div class="kotak"><h3>Tahun ${y} H</h3><div class="hasil-besar">${kab?"KABISAH — 355 Hari":"BASITOH — 354 Hari"}<br><small style="font-size:14px">1 Muharram ${y} H masuk: ${h.hari} ${h.pasaran}</small></div><table><tr><th>Bulan</th><th>Umur</th></tr>`;
+  for(let m=1;m<=12;m++) html+=`<tr><td>${BULAN_HIJRI[m-1]}</td><td>${umurBulanH(y,m)} hari</td></tr>`;
+  html+=`</table></div>`;
+  html+=bungkus("Kenapa Hasilnya Begini?", patokanBox()+
+  `<div class="langkah"><b>1. Rumus Kenapa ${kab?"KABISAH":"BASITOH"}</b><br>${y} ÷ 30 = ${Math.floor(y/30)} sisa ${y%30}<br>Sisa ${y%30} ${kab?"MASUK":"GAK MASUK"} daftar Kabisah (2,5,7,10,13,16,18,21,24,26,29)<br>Jadi ${y} H = <b>${kab?"KABISAH, 355 hari, Dzulhijjah 30 hari":"BASITOH, 354 hari, Dzulhijjah 29 hari"}</b></div>
+  <div class="langkah"><b>2. Rumus Kenapa Hari Masuknya Hari ${h.hari}</b><br>Tahun Tam = ${y} - 1 = ${h.tam}<br>${h.tam} ÷ 30 = ${h.q} sisa ${h.r}<br>${h.q} × 5 = ${h.q*5}<br>Kabisah dari sisa ${h.r} = ${h.jmlK} → ${h.jmlK} × 5 = ${h.jmlK*5}<br>Basitoh dari sisa ${h.r} = ${h.jmlB} → ${h.jmlB} × 4 = ${h.jmlB*4}<br>Jumlah = ${h.jHari}<br>${h.jHari} ÷ 7 = ${Math.floor(h.jHari/7)} sisa <b>${h.sisaHari}</b><br>Sisa dari Sabtu: 0=Sabtu, 1=Ahad, 2=Senin, 3=Selasa, 4=Rabu, 5=Kamis, 6=Jumat<br>Jadi 1 Muharram ${y} H = <b>${h.hari}</b></div>
+  <div class="langkah"><b>3. Rumus Kenapa Pasarannya ${h.pasaran}</b><br>Tahun Tam ÷ 30<br>${h.tam} ÷ 30 = ${h.q} sisa ${h.r}<br>Hasil pembagian × 1 → ${h.q} × 1 = ${h.q}<br>Basitohnya × 4 → ${h.jmlB} × 4 = ${h.jmlB*4}<br>Jumlahkan: ${h.q} + ${h.jmlB*4} = ${h.jPas}<br>${h.jPas} ÷ 5 = ${Math.floor(h.jPas/5)} sisa <b>${h.sisaPas}</b><br>Sisa dari Kliwon: 0=Kliwon, 1=Legi, 2=Pahing, 3=Pon, 4=Wage, 5=Kliwon lagi<br>Jadi pasarannya = <b>${h.pasaran}</b></div>`);
+  document.getElementById('hasilTahun').innerHTML=html;
 }
 
-function aksQadiyah(m){
-  if(m === "المَشْرُوْطَةُ العَامَّةُ") return "العُرْفِيَّةُ العَامَّةُ";
-  if(m === "المَشْرُوْطَةُ الخَاصِّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-  if(m === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "المُطْلَقَةُ العَامَّةُ";
-  if(m === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "المُطْلَقَةُ العَامَّةُ";
-  if(m === "الوَقْتِيَّةُ") return "المُطْلَقَةُ الوَقْتِيَّةُ";
-  if(m === "المُنْتَشِرَةُ") return "المُطْلَقَةُ المُنْتَشِرَةُ";
-  return m;
+// 2. KALENDER - KOLOM 3 PAKE ASAL AROBI JUGA
+function tampilKalender(){
+  let y=parseInt(document.getElementById('inputTahunKal').value), m=parseInt(document.getElementById('inputBulanKal').value);
+  if(!y){alert("Isi tahun dulu");return;}
+  let u=umurBulanH(y,m), h1=hitungHijri(y);
+  // Hari & pasaran tanggal 1 bulan ini: maju dari 1 Muharram
+  let tambahHari=0; for(let i=1;i<m;i++) tambahHari+=umurBulanH(y,i);
+  // Kita hitung hari 1 Muharram sebagai patokan, lalu tambah
+  let idxHari = (h1.sisaHari + tambahHari) % 7;
+  let idxPas = (h1.sisaPas + tambahHari) % 5;
+  let k1=hitungKonversi(y,m,1);
+  let html=`<div class="kotak"><h3>${BULAN_HIJRI[m-1]} ${y} H — ${u} Hari</h3><p style="text-align:center;font-size:13px">Bertepatan mulai ${k1.hasil}</p><table><tr><th>Tgl Hijriyah</th><th>Hari & Pasaran</th><th>Bertepatan Masehi</th></tr>`;
+  for(let d=1; d<=u; d++){
+    let hari=NAMA_HARI[(idxHari+d-1)%7], pas=NAMA_PASARAN[(idxPas+d-1)%5];
+    let kv=hitungKonversi(y,m,d);
+    html+=`<tr><td>${d} ${BULAN_HIJRI[m-1]}</td><td>${hari} ${pas}</td><td>${kv.hasil}</td></tr>`;
+  }
+  html+=`</table></div>`;
+  html+=bungkus("Kenapa Kalender Ini Begini?", patokanBox()+
+  `<div class="langkah"><b>1. Umur Bulan</b><br>${m==12?`Dzulhijjah ngikutin tahun. Tahun ${y} H ${isKabH(y)?"KABISAH, jadi 30 hari":"BASITOH, jadi 29 hari"}.`:`Bulan ganjil 30 hari, genap 29 hari. Bulan ke-${m} ${m%2==1?"ganjil":"genap"}, jadi ${u} hari.`}</div>
+  <div class="langkah"><b>2. Hari & Pasaran</b><br>1 Muharram ${y} H itu ${h1.hari} ${h1.pasaran} (dari rumus di atas). Dari situ tambah ${tambahHari} hari sampai ke 1 ${BULAN_HIJRI[m-1]}, lalu maju 1 hari terus.</div>
+  <div class="langkah"><b>3. Bertepatan Masehi</b><br>Tiap tanggal dihitung Asal Arobi-nya sendiri-sendiri (rumus di Konversi), baru diubah ke Masehi. Makanya kolom ke-3 ketemu.</div>`);
+  document.getElementById('kalender').innerHTML=html;
 }
 
-function getNatijah_SyakalTsalis(shughro, kubro){
-  if(shughro === "المُمْكِنَةُ العَامَّةُ" || shughro === "المُمْكِنَةُ الخَاصِّةُ") return "عَقِيْمٌ بِالشَّرْطِ الأَوَّلِ";
-  let empat = ["المَشْرُوْطَةُ العَامَّةُ","العُرْفِيَّةُ العَامَّةُ","المَشْرُوْطَةُ الخَاصِّةُ","العُرْفِيَّةُ الخَاصِّةُ"];
-  if(!empat.includes(kubro)) return kubro;
-  let a = aksQadiyah(shughro);
-  if(kubro === "المَشْرُوْطَةُ العَامَّةُ" || kubro === "العُرْفِيَّةُ العَامَّةُ"){
-    if(a === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "المُطْلَقَةُ العَامَّةُ";
-    if(a === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "المُطْلَقَةُ العَامَّةُ";
-    if(a === "الضَّرُوْرِيَّةُ اللَّادَائِمَة") return "الضَّرُوْرِيَّةُ المُطْلَقَةُ";
-    if(a === "الدَّائِمَةُ اللَّادَائِمَة") return "الدَّائِمَةُ المُطْلَقَةُ";
-    return a;
-  }
-  if(kubro === "المَشْرُوْطَةُ الخَاصِّةُ" || kubro === "العُرْفِيَّةُ الخَاصِّةُ"){
-    if(a === "المُطْلَقَةُ العَامَّةُ") return "الوُجُوْدِيَّةُ اللَّادَائِمَة";
-    if(a === "المُطْلَقَةُ الوَقْتِيَّةُ") return "المُطْلَقَةُ الوَقْتِيَّةُ اللَّادَائِمَة";
-    if(a === "المُطْلَقَةُ المُنْتَشِرَةُ") return "المُطْلَقَةُ المُنْتَشِرَةُ اللَّادَائِمَة";
-    if(a === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الضَّرُوْرِيَّةُ اللَّادَائِمَة";
-    if(a === "الدَّائِمَةُ المُطْلَقَةُ") return "الدَّائِمَةُ اللَّادَائِمَة";
-    if(a === "العُرْفِيَّةُ العَامَّةُ") return "العُرْفِيَّةُ الخَاصِّةُ";
-    if(a === "المَشْرُوْطَةُ العَامَّةُ") return "المَشْرُوْطَةُ الخَاصِّةُ";
-    return a;
-  }
-  return kubro;
+// 3. CARI TAHUN MASEHI
+function cariTahunMasehi(){
+  let y=parseInt(document.getElementById('inputTahunM').value); if(!y){alert("Isi tahun dulu");return;}
+  let kab=isKabM(y), h=hitungMasehi(y);
+  let kategori = y%400==0 ? "Masuk Kabisah pertama: dapat dibagi 400 tanpa sisa." : (y%4==0 && y%100!=0) ? "Masuk Kabisah kedua: tidak dapat dibagi 400, tapi dapat dibagi 4 tanpa sisa, dan tidak dapat dibagi 100." : (y%4!=0) ? "Masuk Basitoh pertama: tidak dapat dibagi 400 dan tidak dapat dibagi 4." : "Masuk Basitoh kedua: tidak dapat dibagi 400, tapi dapat dibagi 4 dan dapat dibagi 100.";
+  let html=`<div class="kotak"><h3>Tahun ${y} M</h3><div class="hasil-besar">${kab?"KABISAH — 366 Hari, Februari 29 Hari":"BASITOH — 365 Hari, Februari 28 Hari"}<br><small style="font-size:14px">1 Januari ${y} M masuk: ${h.hari} ${h.pasaran}</small></div><table><tr><th>Bulan</th><th>Umur</th></tr>`;
+  for(let m=1;m<=12;m++) html+=`<tr><td>${BULAN_MASEHI[m-1]}</td><td>${umurBulanM(y,m)} hari</td></tr>`;
+  html+=`</table></div>`;
+  html+=bungkus("Kenapa Hasilnya Begini?", patokanBox()+
+  `<div class="langkah"><b>1. Mengapa ${kab?"KABISAH":"BASITOH"}</b><br><b>Kabisah:</b> (1) dapat dibagi 400 tanpa sisa, (2) tidak dapat dibagi 400, tapi dapat dibagi 4 tanpa sisa, dan tidak dapat dibagi 100.<br><b>Basitoh:</b> (1) tidak dapat dibagi 400 dan tidak dapat dibagi 4, (2) tidak dapat dibagi 400, tapi dapat dibagi 4 dan dapat dibagi 100.<br>Tahun ${y} M: ÷ 400 sisa ${y%400}, ÷ 4 sisa ${y%4}, ÷ 100 sisa ${y%100}<br><b>${kategori}</b><br>Jadi ${y} M = <b>${kab?"KABISAH, 366 hari, Februari 29 hari":"BASITOH, 365 hari, Februari 28 hari"}</b></div>
+  <div class="langkah"><b>2. Mengapa Hari Masuknya Hari ${h.hari}</b><br>Tahun Tam = ${y} - 1 = ${h.tam}<br>${h.tam} ÷ 400 = ${h.a} sisa ${h.r400}<br>Sisa 400 ÷ 100 → ${h.r400} ÷ 100 = ${h.b} sisa ${h.r100}<br>Sisa 100 ÷ 4 → ${h.r100} ÷ 4 = ${h.c} sisa ${h.r4}<br>Hasil 400 × 7 → ${h.a} × 7 = ${h.a*7}<br>Hasil 100 × 5 → ${h.b} × 5 = ${h.b*5}<br>Hasil 4 × 5 → ${h.c} × 5 = ${h.c*5}<br>Jumlah = ${h.a*7} + ${h.b*5} + ${h.c*5} + ${h.r4} + 2 = <b>${h.jHari}</b><br>${h.jHari} ÷ 7 = ${Math.floor(h.jHari/7)} sisa <b>${h.sisaHari}</b><br>Sisa dari Sabtu: 0=Sabtu, 1=Ahad, 2=Senin, 3=Selasa, 4=Rabu, 5=Kamis, 6=Jumat<br>Jadi 1 Januari ${y} M = <b>${h.hari}</b></div>
+  <div class="langkah"><b>3. Mengapa Pasarannya ${h.pasaran}</b><br>Tahun Tam = ${h.tam}<br>${h.tam} ÷ 400 = ${h.a} sisa ${h.r400}<br>${h.r400} ÷ 100 = ${h.b} sisa ${h.r100}<br>${h.r100} ÷ 4 = ${h.c} sisa ${h.r4}<br>Hasil 400 × 2 → ${h.a} × 2 = ${h.a*2}<br>Hasil 100 × 4 → ${h.b} × 4 = ${h.b*4}<br>Hasil 4 × 1 → ${h.c} × 1 = ${h.c}<br>Sisa 4 × 5 → ${h.r4} × 5 = ${h.r4*5}<br>Jumlah + 2 = ${h.a*2} + ${h.b*4} + ${h.c} + ${h.r4*5} + 2 = <b>${h.jPas}</b><br>${h.jPas} ÷ 5 = ${Math.floor(h.jPas/5)} sisa <b>${h.sisaPas}</b><br>Sisa dari Kliwon: 0=Kliwon, 1=Legi, 2=Pahing, 3=Pon, 4=Wage, 5=Kliwon lagi<br>Jadi pasarannya = <b>${h.pasaran}</b></div>`);
+  document.getElementById('hasilTahunM').innerHTML=html;
 }
 
-function getNatijah_SyakalRabi(shughro, kubro, nomor){
-  if(shughro === "المُمْكِنَةُ العَامَّةُ" || shughro === "المُمْكِنَةُ الخَاصِّةُ"){
-    if(kubro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "المُمْكِنَةُ العَامَّةُ";
-    return "عَقِيْمٌ بِالشَّرْطِ الأَوَّلِ";
-  }
-  if(nomor === 1 || nomor === 2){
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ" || shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    if(kubro === "الدَّائِمَةُ المُطْلَقَةُ" || kubro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    return "المُطْلَقَةُ العَامَّةُ";
-  }
-  if(nomor === 3){
-    if(shughro === "الدَّائِمَةُ المُطْلَقَةُ" || kubro === "الدَّائِمَةُ المُطْلَقَةُ" || shughro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ" || kubro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    return aksQadiyah(shughro);
-  }
-  if(nomor === 4 || nomor === 5){
-    if(kubro === "الدَّائِمَةُ المُطْلَقَةُ" || kubro === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "الدَّائِمَةُ المُطْلَقَةُ";
-    let a = aksQadiyah(shughro);
-    if(a === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "المُطْلَقَةُ العَامَّةُ";
-    return a;
-  }
-  if(nomor === 6) return getNatijah_SyakalTsani(aksQadiyah(shughro), kubro);
-  if(nomor === 7) return getNatijah_SyakalTsalis(shughro, aksQadiyah(kubro));
-  if(nomor === 8){
-    let h = getNatijah_SyakalTsalis(kubro, shughro);
-    if(h.includes("عَقِيْمٌ")) return h;
-    return aksQadiyah(h);
-  }
-  return "المُطْلَقَةُ العَامَّةُ";
+// 4. KONVERSI
+function konversi(){
+  let d=parseInt(document.getElementById('inputTglKonv').value), m=parseInt(document.getElementById('inputBulanKonv').value), y=parseInt(document.getElementById('inputTahunKonv').value);
+  if(!d||!y){alert("Isi tanggal & tahun dulu");return;}
+  let k=hitungKonversi(y,m,d);
+  document.getElementById('hasilKonversi').innerHTML=`<div class="kotak"><h3>Hasil Konversi</h3><div class="hasil-besar">${d} ${BULAN_HIJRI[m-1]} ${y} H<br>=<br>${k.hasil}</div></div>`;
+  document.getElementById('hasilKonversi').innerHTML+=bungkus("Kenapa Konversinya Begini?", patokanBox()+
+  `<div class="langkah"><b>1. Cari Asal Arobi</b><br>Tahun Tam = ${y} - 1 = ${k.tam}<br>${k.tam} ÷ 30 = ${k.q} sisa ${k.r}<br>Hasil 30 × 10631 → ${k.q} × 10631 = <b>${k.kali30}</b><br>Sisa ${k.r}: Kabisahnya ${k.jmlK} → ${k.jmlK} × 355 = <b>${k.kaliK}</b><br>Sisa ${k.r}: Basitohnya ${k.jmlB} → ${k.jmlB} × 354 = <b>${k.kaliB}</b><br>Jumlah hari dari 1 Muharram sampai ${d} ${BULAN_HIJRI[m-1]} ${y} H = <b>${k.hariDalamTahun} hari</b><br>Asal Arobi = ${k.kali30} + ${k.kaliK} + ${k.kaliB} + ${k.hariDalamTahun} = <b>${k.asal}</b></div>
+  <div class="langkah"><b>2. Asal Arobi ke Masehi</b><br>Asal Arobi ${k.asal} + 227014 = <b>${k.total}</b><br>${k.total} ÷ 365.2425 = ${k.bagi.toFixed(4)}<br>Hasil pembagiannya = Tahunnya → <b>${k.tahunM} M</b><br>Sisanya = ${k.sisaTotal.toFixed(4)} hari, bulatnya ${k.bulat} hari, pecahannya ${k.pecahan.toFixed(4)}<br><b>Aturan Pecahan:</b> Pecahan dibulatkan jadi 1 (ditambah 1), jika tahun Masehi yang tersisa itu KABISAH dan hari-hari bulatnya lebih dari 59. Kalau tidak, jangan ditambah.<br>Tahun ${k.tahunM} M itu ${isKabM(k.tahunM)?"KABISAH":"BASITOH"} dan hari bulatnya ${k.bulat} ${k.bulat>59?"(> 59)":"(≤ 59)"} → ${k.tambah?"MAKA DITAMBAH 1, jadi hari ke-"+k.hariKe:"MAKA TIDAK DITAMBAH, tetap hari ke-"+k.hariKe}<br>Hari ke-${k.hariKe} dihitung dari 1 Januari ${k.tahunM} M sampai habis, bertepatan pada <b>${k.hasil}</b>.</div>`);
 }
-
-/* ========== JIHAT DALAM CONTOH - SESUAI PENGAJUAN ========== */
-function isAwalAtauTsani(syakal){ return syakal === "الشَّكْلُ الأَوَّلُ" || syakal === "الشَّكْلُ الثَّانِي"; }
-function isAwalAtauTsalis(syakal){ return syakal === "الشَّكْلُ الأَوَّلُ" || syakal === "الشَّكْلُ الثَّالِثُ"; }
-
-function getMuwajjahahShughro(m, formula, syakal){
-  if(!m) return formula;
-  if(m.includes("عَقِيْمٌ")) return formula + " (عَقِيْمٌ)";
-  let madam = isAwalAtauTsani(syakal) ? "ج" : "ب";
-  if(m === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "بِالضَّرُوْرَةِ " + formula;
-  if(m === "الدَّائِمَةُ المُطْلَقَةُ") return "دَائِمًا " + formula;
-  if(m === "المَشْرُوْطَةُ العَامَّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ " + madam;
-  if(m === "العُرْفِيَّةُ العَامَّةُ") return "دَائِمًا " + formula + " مَا دَامَ " + madam;
-  if(m === "المَشْرُوْطَةُ الخَاصِّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ " + madam + " لَا دَائِمًا";
-  if(m === "العُرْفِيَّةُ الخَاصِّةُ") return "دَائِمًا " + formula + " مَا دَامَ " + madam + " لَا دَائِمًا";
-  if(m === "المُطْلَقَةُ العَامَّةُ") return "بِالْفِعْلِ " + formula;
-  if(m === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "بِالْفِعْلِ " + formula + " لَا دَائِمًا";
-  if(m === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "بِالْفِعْلِ " + formula + " لَا بِالضَّرُوْرَةِ";
-  if(m === "الوَقْتِيَّةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُنْتَشِرَةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "المُمْكِنَةُ العَامَّةُ") return "بِالْإِمْكَانِ العَامِّ " + formula;
-  if(m === "المُمْكِنَةُ الخَاصِّةُ") return "بِالْإِمْكَانِ الخَاصِّ " + formula;
-  return formula + " (" + m + ")";
-}
-
-function getMuwajjahahKubro(m, formula, syakal){
-  if(!m) return formula;
-  if(m.includes("عَقِيْمٌ")) return formula + " (عَقِيْمٌ)";
-  let madam = isAwalAtauTsalis(syakal) ? "ب" : "أ";
-  if(m === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "بِالضَّرُوْرَةِ " + formula;
-  if(m === "الدَّائِمَةُ المُطْلَقَةُ") return "دَائِمًا " + formula;
-  if(m === "المَشْرُوْطَةُ العَامَّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ " + madam;
-  if(m === "العُرْفِيَّةُ العَامَّةُ") return "دَائِمًا " + formula + " مَا دَامَ " + madam;
-  if(m === "المَشْرُوْطَةُ الخَاصِّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ " + madam + " لَا دَائِمًا";
-  if(m === "العُرْفِيَّةُ الخَاصِّةُ") return "دَائِمًا " + formula + " مَا دَامَ " + madam + " لَا دَائِمًا";
-  if(m === "المُطْلَقَةُ العَامَّةُ") return "بِالْفِعْلِ " + formula;
-  if(m === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "بِالْفِعْلِ " + formula + " لَا دَائِمًا";
-  if(m === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "بِالْفِعْلِ " + formula + " لَا بِالضَّرُوْرَةِ";
-  if(m === "الوَقْتِيَّةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُنْتَشِرَةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "المُمْكِنَةُ العَامَّةُ") return "بِالْإِمْكَانِ العَامِّ " + formula;
-  if(m === "المُمْكِنَةُ الخَاصِّةُ") return "بِالْإِمْكَانِ الخَاصِّ " + formula;
-  return formula + " (" + m + ")";
-}
-
-function getMuwajjahahNatijah(m, formula, syakal){
-  if(!m) return formula;
-  if(m.includes("عَقِيْمٌ")) return formula + " (عَقِيْمٌ)";
-  if(m === "الضَّرُوْرِيَّةُ اللَّادَائِمَة") return "بِالضَّرُوْرَةِ " + formula + " لَا دَائِمًا";
-  if(m === "الدَّائِمَةُ اللَّادَائِمَة") return "دَائِمًا " + formula + " لَا دَائِمًا";
-  if(m === "الوَقْتِيَّةُ المُطْلَقَةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُطْلَقَةُ الوَقْتِيَّةُ") return formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُنْتَشِرَةُ المُطْلَقَةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "المُطْلَقَةُ المُنْتَشِرَةُ") return formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "المُطْلَقَةُ الوَقْتِيَّةُ اللَّادَائِمَة") return formula + " فِي وَقْتٍ مُعَيَّنٍ لَا دَائِمًا";
-  if(m === "المُطْلَقَةُ المُنْتَشِرَةُ اللَّادَائِمَة") return formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ لَا دَائِمًا";
-  if(m === "الوَقْتِيَّةُ المُطْلَقَةُ اللَّادَائِمَة") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُنْتَشِرَةُ المُطْلَقَةُ اللَّادَائِمَة") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "الحِيْنِيَّةُ المُطْلَقَةُ") return formula + " حِيْنَ هُوَ ج";
-  if(m === "الحِيْنِيَّةُ اللَّادَائِمَة") return formula + " حِيْنَ هُوَ ج لَا دَائِمًا";
-  if(m === "الحِيْنِيَّةُ المُطْلَقَةُ اللَّادَائِمَة") return formula + " حِيْنَ هُوَ ج لَا دَائِمًا";
-  if(m === "العُرْفِيَّةُ العَامَّةُ اللَّادَائِمَة فِي البَعْضِ") return "دَائِمًا " + formula + " مَا دَامَ ج لَا دَائِمًا";
-  if(m === "العُرْفِيَّةُ الخَاصِّةُ") return "دَائِمًا " + formula + " مَا دَامَ ج لَا دَائِمًا";
-  if(m === "المَشْرُوْطَةُ الخَاصِّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ ج لَا دَائِمًا";
-  if(m === "المَشْرُوْطَةُ العَامَّةُ") return "بِالضَّرُوْرَةِ " + formula + " مَا دَامَ ج";
-  if(m === "العُرْفِيَّةُ العَامَّةُ") return "دَائِمًا " + formula + " مَا دَامَ ج";
-  // Selain yang di atas, pakai aturan umum natijah (washf-nya ج)
-  if(m === "الضَّرُوْرِيَّةُ المُطْلَقَةُ") return "بِالضَّرُوْرَةِ " + formula;
-  if(m === "الدَّائِمَةُ المُطْلَقَةُ") return "دَائِمًا " + formula;
-  if(m === "المُطْلَقَةُ العَامَّةُ") return "بِالْفِعْلِ " + formula;
-  if(m === "الوُجُوْدِيَّةُ اللَّادَائِمَة") return "بِالْفِعْلِ " + formula + " لَا دَائِمًا";
-  if(m === "الوُجُوْدِيَّةُ اللَّاضَرُوْرِيَّة") return "بِالْفِعْلِ " + formula + " لَا بِالضَّرُوْرَةِ";
-  if(m === "الوَقْتِيَّةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ مُعَيَّنٍ";
-  if(m === "المُنْتَشِرَةُ") return "بِالضَّرُوْرَةِ " + formula + " فِي وَقْتٍ غَيْرِ مُعَيَّنٍ";
-  if(m === "المُمْكِنَةُ العَامَّةُ") return "بِالْإِمْكَانِ العَامِّ " + formula;
-  if(m === "المُمْكِنَةُ الخَاصِّةُ") return "بِالْإِمْكَانِ الخَاصِّ " + formula;
-  return formula + " (" + m + ")";
-}
-
-// Biar fungsi lama tetap jalan kalau ada yang manggil
-function getLafazJihat(m){ return "(" + m + ")"; }
-function getMuwajjahahQadiyah(m, formula){ return getMuwajjahahNatijah(m, formula, "الشَّكْلُ الأَوَّلُ"); }
